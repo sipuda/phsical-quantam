@@ -10,44 +10,111 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# 2. 발표용 다크/네이비 사이언스 테마 커스텀 CSS
+# 2. 가독성 극대화 다크/네이비 테마 CSS (모든 글자 색상 명확하게 고정)
 st.markdown("""
 <style>
+    /* 전체 배경 및 기본 텍스트 색상 강제 지정 */
     .stApp {
-        background-color: #0b1120;
+        background-color: #0b1120 !important;
+        color: #f8fafc !important;
+    }
+    p, li, span, div, label {
         color: #f1f5f9;
     }
-    h1, h2, h3, h4 {
-        color: #38bdf8 !important;
-        font-weight: 700;
+    strong, b {
+        color: #ffffff !important;
     }
+    code {
+        background-color: #0f172a !important;
+        color: #38bdf8 !important;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    /* 제목 색상 */
+    h1, h2, h3, h4, h5 {
+        color: #38bdf8 !important;
+        font-weight: 700 !important;
+    }
+    /* 수식 (LaTeX / KaTeX) 글자 색상 흰색으로 강제 지정 */
+    .katex, .katex * {
+        color: #f8fafc !important;
+        font-size: 1.08em;
+    }
+    /* 탭 스타일 */
     .stTabs [data-baseweb="tab-list"] {
         gap: 12px;
-        background-color: #1e293b;
+        background-color: #1e293b !important;
         padding: 10px;
         border-radius: 12px;
     }
     .stTabs [data-baseweb="tab"] {
         height: 48px;
-        background-color: #0f172a;
+        background-color: #0f172a !important;
         border-radius: 8px;
-        color: #cbd5e1;
+        color: #e2e8f0 !important;
         font-weight: 600;
         font-size: 16px;
         padding: 0 20px;
-        border: 1px solid #334155;
+        border: 1px solid #475569 !important;
+    }
+    .stTabs [data-baseweb="tab"] p {
+        color: #e2e8f0 !important;
     }
     .stTabs [aria-selected="true"] {
         background-color: #0284c7 !important;
         color: #ffffff !important;
-        border: 1px solid #38bdf8 !important;
+        border: 1px solid #7dd3fc !important;
     }
+    .stTabs [aria-selected="true"] p {
+        color: #ffffff !important;
+    }
+    /* 버튼 스타일 */
+    .stButton > button {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid #38bdf8 !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
+        padding: 10px 16px !important;
+    }
+    .stButton > button:hover {
+        background-color: #0284c7 !important;
+        color: #ffffff !important;
+    }
+    .stButton > button p {
+        color: #f8fafc !important;
+    }
+    /* 테이블(표) 스타일 */
+    table {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border-collapse: collapse !important;
+        width: 100% !important;
+    }
+    th {
+        background-color: #0f172a !important;
+        color: #38bdf8 !important;
+        border: 1px solid #475569 !important;
+        padding: 12px !important;
+        font-weight: 700 !important;
+    }
+    td {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid #334155 !important;
+        padding: 12px !important;
+    }
+    /* 카드 & 박스 */
     .card {
         background-color: #1e293b;
-        border: 1px solid #334155;
+        border: 1px solid #475569;
         border-radius: 12px;
         padding: 20px;
         margin-bottom: 16px;
+        color: #f8fafc;
+    }
+    .card p, .card li {
+        color: #e2e8f0 !important;
     }
     .highlight-box {
         background-color: #0f172a;
@@ -55,6 +122,7 @@ st.markdown("""
         padding: 16px;
         border-radius: 6px;
         margin: 12px 0;
+        color: #f8fafc;
     }
     .danger-box {
         background-color: #2c1215;
@@ -62,6 +130,10 @@ st.markdown("""
         padding: 16px;
         border-radius: 6px;
         margin: 12px 0;
+        color: #ffe4e6;
+    }
+    .danger-box h4 {
+        color: #fb7185 !important;
     }
     .safe-box {
         background-color: #0c2920;
@@ -69,7 +141,12 @@ st.markdown("""
         padding: 16px;
         border-radius: 6px;
         margin: 12px 0;
+        color: #d1fae5;
     }
+    .safe-box h3 {
+        color: #34d399 !important;
+    }
+    /* 회로 라인 & 게이트 뱃지 */
     .circuit-line {
         font-family: 'Courier New', monospace;
         font-size: 20px;
@@ -78,7 +155,7 @@ st.markdown("""
         color: #38bdf8;
         padding: 14px 18px;
         border-radius: 8px;
-        border: 1px solid #334155;
+        border: 1px solid #475569;
         margin: 6px 0;
         letter-spacing: 1px;
     }
@@ -88,12 +165,12 @@ st.markdown("""
         margin: 0 6px;
         border-radius: 6px;
         font-weight: bold;
-        color: white;
+        color: #ffffff !important;
     }
     .gate-h { background-color: #2563eb; }
     .gate-cnot { background-color: #7c3aed; }
     .gate-m { background-color: #dc2626; }
-    .gate-empty { background-color: #334155; color: #94a3b8; }
+    .gate-empty { background-color: #334155; color: #e2e8f0 !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -162,28 +239,24 @@ with tab2:
 
     c1, c2 = st.columns(2)
     with c1:
-        st.markdown('<div class="card"><h4>Step 1. 공개 정보 정하기</h4>', unsafe_allow_html=True)
+        st.markdown('<div class="card"><h4>Step 1. 공개 정보 정하기</h4></div>', unsafe_allow_html=True)
         st.write("앨리스(Alice)와 밥(Bob)이 큰 소수 $p$와 밑(생성원) $g$를 정해 공개합니다.")
         st.latex(r"p = 23, \quad g = 5")
-        st.markdown('</div>', unsafe_allow_html=True)
 
-        st.markdown('<div class="card"><h4>Step 3. 공개키 생성 및 교환</h4>', unsafe_allow_html=True)
+        st.markdown('<div class="card"><h4>Step 3. 공개키 생성 및 교환</h4></div>', unsafe_allow_html=True)
         st.write("공개된 $(g, p)$에 각자의 비밀키를 거듭제곱한 뒤, $p$로 나눈 **나머지($\bmod p$)**를 상대방에게 전송합니다.")
         st.latex(r"A = g^a  mod p = 5^6  mod 23 = 15625  mod 23 = 8")
         st.latex(r"B = g^b  mod p = 5^{15}  mod 23 = 19")
-        st.markdown('</div>', unsafe_allow_html=True)
 
     with c2:
-        st.markdown('<div class="card"><h4>Step 2. 각자의 비밀키 선택</h4>', unsafe_allow_html=True)
+        st.markdown('<div class="card"><h4>Step 2. 각자의 비밀키 선택</h4></div>', unsafe_allow_html=True)
         st.write("외부에 노출하지 않고 각자 자신만의 비밀키 $a, b$를 선택합니다.")
         st.latex(r"	ext{Alice: } a = 6, \qquad 	ext{Bob: } b = 15")
-        st.markdown('</div>', unsafe_allow_html=True)
 
-        st.markdown('<div class="card"><h4>Step 4. 최종 공통 비밀키 완성</h4>', unsafe_allow_html=True)
+        st.markdown('<div class="card"><h4>Step 4. 최종 공통 비밀키 완성</h4></div>', unsafe_allow_html=True)
         st.write("상대에게 받은 값에 자신의 비밀키를 거듭제곱하고 $\bmod p$를 취하면 **동일한 키 $K=2$**가 완성됩니다.")
         st.latex(r"	ext{Alice: } K = B^a  mod p = 19^6  mod 23 = 2")
         st.latex(r"	ext{Bob: } K = A^b  mod p = 8^{15}  mod 23 = 2")
-        st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown("""
     <div class="danger-box">
